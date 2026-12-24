@@ -1,12 +1,12 @@
-const AnecdoteForm = () => {
-  const onCreate = (event) => {
+const AnecdoteForm=({addAnecdote})=>{
+  const onCreate=(event)=>{
     event.preventDefault()
-    const content = event.target.anecdote.value
+    const content=event.target.anecdote.value
     event.target.reset()
-    console.log('new anecdote')
+    addAnecdote(content)
   }
 
-  return (
+  return(
     <div>
       <h3>create new</h3>
       <form onSubmit={onCreate}>
