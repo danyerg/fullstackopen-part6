@@ -1,12 +1,12 @@
-import {useAnecdoteActions,getId} from '../store'
+import {useAnecdoteActions} from '../store'
 
 const AnecdoteForm=()=>{
   const {add}=useAnecdoteActions()
 
-  const handle_add=(e)=>{
+  const handle_add=async(e)=>{
     e.preventDefault()
     const content=e.target.anecdote.value
-    add({content,id:getId(),votes:0})
+    await add(content)
     e.target.reset()
   }
 

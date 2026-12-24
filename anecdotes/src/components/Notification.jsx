@@ -1,14 +1,22 @@
-const Notification = () => {
-  const style = {
-    border: "solid",
-    padding: 10,
-    borderWidth: 1,
-    marginBottom: 10,
+import {useNotification} from '../notificationStore'
+
+const Notification=()=>{
+  const message=useNotification()
+
+  if(!message){
+    return null
   }
 
-  return (
+  const style={
+    border:'solid',
+    padding:10,
+    borderWidth:1,
+    marginBottom:10
+  }
+
+  return(
     <div style={style} data-testid="notification">
-      render here notification...
+      {message}
     </div>
   )
 }
